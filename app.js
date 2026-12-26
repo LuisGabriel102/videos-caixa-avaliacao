@@ -1,7 +1,7 @@
 /* Vídeos do Caixa: baixar, copiar a legenda, marcar onde postou e aprovar. As marcas ficam no guardador (worker caixa-videos) e aparecem pra família toda. */
 (function () {
   'use strict';
-  var GUARDA = 'https://caixa-videos.volley-sync.workers.dev', V = '8993a1ce', CH = 'cs_videos_app_v1';
+  var GUARDA = 'https://caixa-videos.volley-sync.workers.dev', V = '75bbb0ed', CH = 'cs_videos_app_v1';
   var $ = function (i) { return document.getElementById(i); };
   var E = { quem: '', cod: '', m: {}, fila: [], obs: {} };
   try { var g = JSON.parse(localStorage.getItem(CH)); if (g && typeof g === 'object') for (var k in E) if (g[k]) E[k] = g[k]; } catch (e) {}
@@ -150,7 +150,7 @@
     if (aberto) { if (!tocando && !escreve) { var v0 = L.filter(function (v) { return v.id === aberto; })[0], y = F.scrollTop; $('fcorpo').replaceChildren(cartao(v0)); F.scrollTop = y; } }
     if (!aberto && (tocando || escreve) && T.dataset.aba === aba) { adiado = true; return; }
     adiado = false; T.dataset.aba = aba; var nos;
-    if (aba === 'hoje') { nos = doDia.map(cartao); if (!nos.length) nos = [h('p.vazio', {}, 'Os vídeos vão de 26 a 31 de dezembro. Veja a lista em “Todos”.')]; }
+    if (aba === 'hoje') { nos = doDia.map(cartao); if (!nos.length) nos = [h('p.vazio', {}, 'Hoje não tem vídeo marcado. Veja a lista em “Todos”.')]; }
     else if (aba === 'aprovar') nos = votar.length ? votar.map(cartaoVotar) : [h('p.vazio', {}, 'Nenhum vídeo esperando aprovação.')];
     else { nos = []; var dias = {}; L.forEach(function (v) { (dias[v.dia] = dias[v.dia] || []).push(v); }); Object.keys(dias).sort().forEach(function (d) { nos.push(h('div.dia', {}, h('h2', {}, (d === H ? 'Hoje, ' : semana(d).replace(/^./, function (c) { return c.toUpperCase(); }) + ', ') + br(d)), h('span', {}, dias[d].filter(postado).length + ' de ' + dias[d].length))); dias[d].forEach(function (v) { nos.push(linha(v)); }); }); }
     var y0 = scrollY; T.replaceChildren.apply(T, nos); scrollTo(0, y0);

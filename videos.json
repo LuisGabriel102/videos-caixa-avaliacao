@@ -78,8 +78,8 @@
   "titulo": "O resumo pro contador",
   "pronto": true,
   "soNoDia": true,
-  "mp4": "videos/contador-67427e3a.mp4",
-  "capa": "capas/contador-67427e3a.jpg",
+  "mp4": "videos/contador-77dcc47c.mp4",
+  "capa": "capas/contador-77dcc47c.jpg",
   "nome": "28-12-1-contador",
   "leg": "O contador pediu os números do mês, e lá vai você caçar extrato e papel? 🔎\n\nCom o Caixa Separado, o resumo do mês já está pronto. Um toque e ele vai pro WhatsApp do contador.\n\nFaltam 4 dias pra 2027. 👉 Link na bio!\n\n#MEI #Empreendedorismo #PequenosNegocios #CaixaSeparado #Contador"
  },
@@ -102,8 +102,8 @@
   "titulo": "Tirando do caixa toda hora",
   "pronto": false,
   "soNoDia": true,
-  "mp4": "videos/tirar-do-caixa-f15138bd-mudo.mp4",
-  "capa": "capas/tirar-do-caixa-f15138bd.jpg",
+  "mp4": "videos/tirar-do-caixa-7502ad53-mudo.mp4",
+  "capa": "capas/tirar-do-caixa-7502ad53.jpg",
   "nome": "28-12-3-tirar-do-caixa",
   "leg": "R$ 50 aqui, R$ 100 ali… e no fim do mês o negócio está sem dinheiro. 💸\n\nO Caixa Separado mostra quanto você pode tirar, com reserva pro imposto e pra reinvestir.\n\nFaltam 4 dias pra 2027. 👉 Link na bio!\n\n#MEI #Empreendedorismo #PequenosNegocios #CaixaSeparado #ProLabore"
  },
@@ -150,8 +150,8 @@
   "titulo": "Deu lucro este mês?",
   "pronto": true,
   "soNoDia": true,
-  "mp4": "videos/deu-lucro-ef375cd4.mp4",
-  "capa": "capas/deu-lucro-ef375cd4.jpg",
+  "mp4": "videos/deu-lucro-dbe0eb44.mp4",
+  "capa": "capas/deu-lucro-dbe0eb44.jpg",
   "nome": "30-12-1-deu-lucro",
   "leg": "O seu MEI deu lucro este mês? 📊\n\nEntrou bastante, saiu bastante… e o que sobrou? No Caixa Separado, você vê tudo e ainda compara com o mês passado.\n\nFaltam 2 dias pra 2027. 👉 Link na bio!\n\n#MEI #Empreendedorismo #PequenosNegocios #CaixaSeparado #Lucro"
  },
@@ -214,5 +214,29 @@
   "capa": "capas/esconder-valores-1a12f439.jpg",
   "nome": "31-12-3-esconder-valores",
   "leg": "Abriu o app na frente do cliente e ele viu quanto você tem? 👀\n\nNo Caixa Separado, um toque esconde todos os valores. Toque de novo e eles voltam.\n\nFalta 1 dia pra 2027. 👉 Link na bio!\n\n#MEI #Empreendedorismo #PequenosNegocios #CaixaSeparado #Privacidade"
+ },
+ {
+  "id": "ferramentas",
+  "dia": "2026-12-31",
+  "n": 4,
+  "titulo": "Tudo o que o app faz",
+  "pronto": false,
+  "soNoDia": false,
+  "mp4": "videos/ferramentas-0a06d792-mudo.mp4",
+  "capa": "capas/ferramentas-0a06d792.jpg",
+  "nome": "31-12-4-ferramentas",
+  "leg": "Caderno, calculadora, bloquinho, planilha… e se coubesse tudo num app só? 📱\n\nNo Caixa Separado, você separa o seu dinheiro do dinheiro do negócio e tem 10 ferramentas: Pix, comprovante, limite do MEI, resumo do mês, quanto cobrar e mais.\n\n👉 Link na bio!\n\n#MEI #Empreendedorismo #PequenosNegocios #CaixaSeparado #Organizacao"
+ },
+ {
+  "id": "cobrar-servico",
+  "dia": "2027-01-02",
+  "n": 1,
+  "titulo": "Quanto cobrar pelo serviço",
+  "pronto": false,
+  "soNoDia": false,
+  "mp4": "videos/cobrar-servico-ee114d12-mudo.mp4",
+  "capa": "capas/cobrar-servico-ee114d12.jpg",
+  "nome": "02-01-1-cobrar-servico",
+  "leg": "Cobrou o serviço no chute? 🔧\n\nMaterial e gasolina levam uma parte, e a sua hora pode sair barata demais. No Caixa Separado, você põe os custos e as suas horas, e o app mostra quanto cobrar.\n\nCobre o preço certo. 👉 Link na bio!\n\n#MEI #Empreendedorismo #PequenosNegocios #CaixaSeparado #PrestadorDeServico"
  }
 ]
