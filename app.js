@@ -1,7 +1,7 @@
 /* Vídeos do Caixa: baixar, copiar a legenda, marcar onde postou e aprovar. As marcas ficam no guardador (worker caixa-videos) e aparecem pra família toda. */
 (function () {
   'use strict';
-  var GUARDA = 'https://caixa-videos.volley-sync.workers.dev', V = '75bbb0ed', CH = 'cs_videos_app_v1';
+  var GUARDA = 'https://caixa-videos.volley-sync.workers.dev', V = '9dc637be', CH = 'cs_videos_app_v1';
   var $ = function (i) { return document.getElementById(i); };
   var E = { quem: '', cod: '', m: {}, fila: [], obs: {} };
   try { var g = JSON.parse(localStorage.getItem(CH)); if (g && typeof g === 'object') for (var k in E) if (g[k]) E[k] = g[k]; } catch (e) {}
