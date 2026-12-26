@@ -1,5 +1,4 @@
-# Vídeos do Caixa Separado: avaliação
+# Vídeos do Caixa Separado
 
-Página para assistir e avaliar os vídeos novos (rascunhos, ainda sem voz e sem música).
-
-A avaliação fica guardada só no aparelho de quem avalia e sai pelo WhatsApp ou copiando o texto. A página não tem servidor e não recolhe dado nenhum.
+App pra baixar, aprovar e marcar onde cada vídeo foi postado.
+Gerado por programa: não edite aqui à mão.
