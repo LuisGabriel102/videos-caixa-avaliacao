@@ -1,7 +1,7 @@
 /* Vídeos do Caixa: baixar, copiar a legenda, marcar onde postou e aprovar. As marcas ficam no guardador (worker caixa-videos) e aparecem em todos os aparelhos. Sem código e sem nome (26/12/2026). */
 (function () {
   'use strict';
-  var GUARDA = 'https://caixa-videos.volley-sync.workers.dev', V = '503b5187', CH = 'cs_videos_app_v2';
+  var GUARDA = 'https://caixa-videos.volley-sync.workers.dev', V = 'a6fdefdc', CH = 'cs_videos_app_v2';
   var $ = function (i) { return document.getElementById(i); };
   var E = { m: {}, fila: [], obs: {} };
   try { var g = JSON.parse(localStorage.getItem(CH)); if (g && typeof g === 'object') for (var k in E) if (g[k]) E[k] = g[k]; } catch (e) {}
@@ -87,11 +87,12 @@
       poe(v.id, r, 'sim', function () { avisa('Marcado no ' + REDES[r] + '.'); });
     } }, ico(m ? 'voto' : r, 26), h('span', {}, m ? 'Postado no ' + REDES[r] : 'Postei no ' + REDES[r]), m ? h('small', {}, quando(m.em)) : null);
   }
+  function legenda(t, rot, i) { return h('div', {}, h('p.leg', {}, t), h('button.bt', { type: 'button', clique: function () { copia(t, 'Legenda copiada. Agora é só colar no post.'); } }, ico(i), rot)); }
   function cartaoPostar(v) {
     var fora = v.soNoDia && v.dia !== hoje() && !postado(v), b = null;
     if (podeMandar()) { b = h('button.bt', { type: 'button', clique: function () { compartilha(v, b); } }, ico('manda'), h('span', {}, prontos[v.id] ? 'Pronto: toque pra compartilhar' : 'Compartilhar')); }
     var baixar = h('section.passo', {}, h('h3', {}, h('b', {}, '1'), 'Baixe o vídeo'), h('a.bt.p', { href: v.mp4, download: v.nome + '.mp4' }, ico('baixa'), 'Baixar vídeo'), h('div.' + (b ? 'dois' : 'um'), {}, h('a.bt', { href: v.capa, download: v.nome + '-capa.jpg' }, ico('foto'), 'Baixar capa'), b)),
-      copiar = h('section.passo', {}, h('h3', {}, h('b', {}, '2'), 'Copie a legenda'), h('p.leg', {}, v.leg), h('button.bt', { type: 'button', clique: function () { copia(v.leg, 'Legenda copiada. Agora é só colar no post.'); } }, ico('copia'), 'Copiar legenda')), redes = h('div.dois', {}, botaoRede(v, 'ig'), botaoRede(v, 'tt'));
+      copiar = h('section.passo', {}, h('h3', {}, h('b', {}, '2'), 'Copie a legenda'), v.legt ? [legenda(v.leg, 'Copiar pro Instagram', 'ig'), legenda(v.legt, 'Copiar pro TikTok', 'tt')] : legenda(v.leg, 'Copiar legenda', 'copia')), redes = h('div.dois', {}, botaoRede(v, 'ig'), botaoRede(v, 'tt'));
     // ja postado nas duas: o cartao encolhe
     if (postado(v)) return h('article.cartao', { 'data-id': v.id }, cab(v), redes, h('details.mais', {}, h('summary', {}, 'Ver o vídeo e a legenda de novo'), video(v), baixar, copiar));
     return h('article.cartao', { 'data-id': v.id }, cab(v),
