@@ -1,7 +1,7 @@
 /* Vídeos do Caixa: baixar, copiar a legenda, marcar onde postou e aprovar. As marcas ficam no guardador (worker caixa-videos) e aparecem em todos os aparelhos. Sem código e sem nome (26/12/2026). */
 (function () {
   'use strict';
-  var GUARDA = 'https://caixa-videos.volley-sync.workers.dev', V = '5a269fa4', CH = 'cs_videos_app_v2';
+  var GUARDA = 'https://caixa-videos.volley-sync.workers.dev', V = '0ff5ccdd', CH = 'cs_videos_app_v2';
   var $ = function (i) { return document.getElementById(i); };
   var E = { m: {}, fila: [], obs: {} };
   try { var g = JSON.parse(localStorage.getItem(CH)); if (g && typeof g === 'object') for (var k in E) if (g[k]) E[k] = g[k]; } catch (e) {}
@@ -31,6 +31,7 @@
   function resp(id, campo) { var x = marca(id, campo); return x ? x.valor : ''; }
   function postado(v) { return !!(marca(v.id, 'ig') && marca(v.id, 'tt')); }
   function algum(v) { return !!(marca(v.id, 'ig') || marca(v.id, 'tt')); }
+  function aprovar(v) { return !v.pronto || v.ver; } // ver: ja tem voz, mas a familia ainda nao aprovou
   function aprovado(v) { return resp(v.id, 'voto') === 'ok'; }
   function poe(id, campo, valor, depois) {
     var k = chave({ id: id, campo: campo }), a = E.m[k], x = { id: id, campo: campo, valor: valor, em: Math.max(Date.now(), a ? a.em + 1 : 0) };
@@ -73,7 +74,9 @@
     if (postado(v)) { t = 'Postado nas duas redes'; c = 'ok'; i = 'voto'; }
     else if (algum(v)) { t = 'Falta o ' + (marca(v.id, 'ig') ? 'TikTok' : 'Instagram'); c = 'am'; }
     else if (!v.pronto) { var aj = resp(v.id, 'voto') === 'aj'; t = aj ? 'Pediram mudança' : aprovado(v) ? 'Aprovado, falta a voz' : 'Esperando aprovação'; c = aprovado(v) ? 'ok' : 'am'; }
+    else if (v.ver && resp(v.id, 'voto') === 'aj') { t = 'Pediram mudança: não poste'; c = 've'; i = 'alerta'; }
     else if (v.soNoDia && v.dia < hoje()) { t = 'O dia passou: não poste'; c = 've'; i = 'alerta'; }
+    else if (v.ver && !aprovado(v)) { t = 'Falta aprovar'; c = 'am'; }
     else if (v.dia <= hoje()) t = 'Pronto pra postar'; else t = 'Poste em ' + br(v.dia);
     return h('span.selo' + (c ? '.' + c : ''), {}, i ? ico(i, 16) : null, t);
   }
@@ -103,7 +106,7 @@
     var meuV = resp(v.id, 'voto'), ta = h('textarea', { id: 'o-' + v.id, maxlength: 500, placeholder: 'O que mudar?' }); ta.value = E.obs[v.id] != null ? E.obs[v.id] : resp(v.id, 'obs');
     ta.addEventListener('input', function () { E.obs[v.id] = ta.value; salva(); });
     function voto(x, rot, cl) { return h('button.bt.voto' + cl, { type: 'button', 'aria-pressed': meuV === x ? 'true' : 'false', clique: function () { poe(v.id, 'voto', meuV === x ? '' : x, function () { avisa(meuV === x ? 'Voto retirado.' : 'Anotado. Obrigado!'); }); } }, ico(x === 'ok' ? 'voto' : 'lapis'), rot); }
-    return h('article.cartao', { 'data-id': v.id }, cab(v), h('p.txt', {}, 'Ainda está sem voz e sem música. É do dia ' + br(v.dia) + '.'), video(v),
+    return h('article.cartao', { 'data-id': v.id }, cab(v), h('p.txt', {}, (v.pronto ? 'Já está com voz, música e capa. É do dia ' : 'Ainda está sem voz e sem música. É do dia ') + br(v.dia) + '.'), video(v),
       h('section.passo', {}, h('h3', {}, 'Este vídeo pode ser postado?'), h('div.dois', {}, voto('ok', 'Pode postar', ''), voto('aj', 'Quero mudar', '.m')),
         meuV === 'aj' || ta.value ? h('div', {}, h('label', { 'for': 'o-' + v.id }, 'O que mudar?'), ta, h('button.bt', { type: 'button', clique: function () { var t = ta.value.trim(); poe(v.id, 'obs', t, function () { delete E.obs[v.id]; salva(); avisa('Recado enviado.'); }); } }, 'Enviar recado')) : null,
         resp(v.id, 'obs') ? h('ul.quemv', {}, h('li', {}, h('b', {}, 'Recado: '), '“' + resp(v.id, 'obs') + '”')) : null));
@@ -113,7 +116,7 @@
 
   function pinta() {
     if (!L.length) return;
-    var H = hoje(), T = $('tela'), doDia = L.filter(function (v) { return v.dia === H; }), votar = L.filter(function (v) { return !v.pronto; }), falta = votar.filter(function (v) { return !resp(v.id, 'voto'); });
+    var H = hoje(), T = $('tela'), doDia = L.filter(function (v) { return v.dia === H; }), votar = L.filter(aprovar), falta = votar.filter(function (v) { return !resp(v.id, 'voto'); });
     var tocando = [].some.call(document.querySelectorAll('video'), function (x) { return !x.paused && !x.ended; }), escreve = document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName);
     var bs = document.querySelectorAll('.abas button'); [['hoje', 'casa', 'Hoje', doDia.filter(function (v) { return v.pronto && !postado(v); }).length], ['todos', 'cal', 'Todos', 0], ['aprovar', 'voto', 'Aprovar', falta.length]].forEach(function (a, i) { bs[i].replaceChildren(ico(a[1]), a[2]); if (a[3]) bs[i].appendChild(h('em', { 'aria-label': a[3] + ' faltando' }, String(a[3]))); if (aba === a[0]) bs[i].setAttribute('aria-current', 'page'); else bs[i].removeAttribute('aria-current'); });
     $('eu').hidden = !instala;
