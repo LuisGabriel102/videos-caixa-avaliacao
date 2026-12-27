@@ -1,7 +1,7 @@
 /* Vídeos do Caixa: baixar, copiar a legenda, marcar onde postou e aprovar. As marcas ficam no guardador (worker caixa-videos) e aparecem em todos os aparelhos. Sem código e sem nome (26/12/2026). */
 (function () {
   'use strict';
-  var GUARDA = 'https://caixa-videos.volley-sync.workers.dev', V = 'a6fdefdc', CH = 'cs_videos_app_v2';
+  var GUARDA = 'https://caixa-videos.volley-sync.workers.dev', V = '5a269fa4', CH = 'cs_videos_app_v2';
   var $ = function (i) { return document.getElementById(i); };
   var E = { m: {}, fila: [], obs: {} };
   try { var g = JSON.parse(localStorage.getItem(CH)); if (g && typeof g === 'object') for (var k in E) if (g[k]) E[k] = g[k]; } catch (e) {}
@@ -87,7 +87,7 @@
       poe(v.id, r, 'sim', function () { avisa('Marcado no ' + REDES[r] + '.'); });
     } }, ico(m ? 'voto' : r, 26), h('span', {}, m ? 'Postado no ' + REDES[r] : 'Postei no ' + REDES[r]), m ? h('small', {}, quando(m.em)) : null);
   }
-  function legenda(t, rot, i) { return h('div', {}, h('p.leg', {}, t), h('button.bt', { type: 'button', clique: function () { copia(t, 'Legenda copiada. Agora é só colar no post.'); } }, ico(i), rot)); }
+  function legenda(t, rot, i) { return h('div.lgd', {}, h('p.leg', {}, t), h('button.bt', { type: 'button', clique: function () { copia(t, 'Legenda copiada. Agora é só colar no post.'); } }, ico(i), rot)); }
   function cartaoPostar(v) {
     var fora = v.soNoDia && v.dia !== hoje() && !postado(v), b = null;
     if (podeMandar()) { b = h('button.bt', { type: 'button', clique: function () { compartilha(v, b); } }, ico('manda'), h('span', {}, prontos[v.id] ? 'Pronto: toque pra compartilhar' : 'Compartilhar')); }
