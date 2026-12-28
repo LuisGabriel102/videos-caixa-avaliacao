@@ -49,3 +49,4 @@ dialog{border:0;padding:0;width:100%;max-width:560px;height:100%;max-height:100%
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .lgd+.lgd{margin-top:22px}
 .irvotar{width:100%;margin:14px 0 4px}
+.pessoa{border-top:1px solid #E2E8F0;margin-top:18px;padding-top:18px}.quem{display:flex;align-items:center;gap:14px}.quem img{border-radius:22px;flex:none;background:#E4F9F3}.quem strong{display:block;font-size:1.25rem;color:var(--navy2)}.quem span{color:#475569}.pessoa .passo{border-top:0;margin-top:12px;padding-top:0}

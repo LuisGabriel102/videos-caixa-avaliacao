@@ -1,0 +1,68 @@
+{
+ "titulo": "A turma do Caixa Separado",
+ "txt": "São 10 personagens novos pras historinhas dos vídeos. Veja o vídeo e responda sobre cada um.",
+ "mp4": "videos/turma-26d2605f.mp4",
+ "capa": "capas/turma-2fdb2518.jpg",
+ "p": [
+  {
+   "id": "p-fernando",
+   "nome": "Fernando",
+   "prof": "Eletricista",
+   "foto": "capas/p-fernando-2fc6aea9.jpg"
+  },
+  {
+   "id": "p-bia",
+   "nome": "Bia",
+   "prof": "Manicure",
+   "foto": "capas/p-bia-87a5c032.jpg"
+  },
+  {
+   "id": "p-lucia",
+   "nome": "Lúcia",
+   "prof": "Loja de roupa",
+   "foto": "capas/p-lucia-37a666ba.jpg"
+  },
+  {
+   "id": "p-cida",
+   "nome": "Dona Cida",
+   "prof": "Marmitas",
+   "foto": "capas/p-cida-d04a465a.jpg"
+  },
+  {
+   "id": "p-juliano",
+   "nome": "Juliano",
+   "prof": "Barbeiro",
+   "foto": "capas/p-juliano-462efe52.jpg"
+  },
+  {
+   "id": "p-marta",
+   "nome": "Dona Marta",
+   "prof": "Costureira",
+   "foto": "capas/p-marta-e667ae6c.jpg"
+  },
+  {
+   "id": "p-tonho",
+   "nome": "Tonho",
+   "prof": "Mecânico de moto",
+   "foto": "capas/p-tonho-9986a1cb.jpg"
+  },
+  {
+   "id": "p-rafa",
+   "nome": "Rafa",
+   "prof": "Entregador",
+   "foto": "capas/p-rafa-9757f3ae.jpg"
+  },
+  {
+   "id": "p-camila",
+   "nome": "Camila",
+   "prof": "Fotógrafa",
+   "foto": "capas/p-camila-c7bf6a4f.jpg"
+  },
+  {
+   "id": "p-paulo",
+   "nome": "Paulo",
+   "prof": "Pintor",
+   "foto": "capas/p-paulo-0cfb5927.jpg"
+  }
+ ]
+}

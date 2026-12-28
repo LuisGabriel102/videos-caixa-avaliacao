@@ -1,14 +1,14 @@
 /* Vídeos do Caixa: baixar, copiar a legenda, marcar onde postou e aprovar. As marcas ficam no guardador (worker caixa-videos) e aparecem em todos os aparelhos. Sem código e sem nome (26/12/2026). */
 (function () {
   'use strict';
-  var GUARDA = 'https://caixa-videos.volley-sync.workers.dev', V = '42252e30', CH = 'cs_videos_app_v2';
+  var GUARDA = 'https://caixa-videos.volley-sync.workers.dev', V = '653824df', CH = 'cs_videos_app_v2';
   var $ = function (i) { return document.getElementById(i); };
   var E = { m: {}, fila: [], obs: {} };
   try { var g = JSON.parse(localStorage.getItem(CH)); if (g && typeof g === 'object') for (var k in E) if (g[k]) E[k] = g[k]; } catch (e) {}
   function salva() { try { localStorage.setItem(CH, JSON.stringify(E)); } catch (e) {} }
   if (/[#&]c=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); // link antigo, do tempo do codigo
 
-  var L = [], aba = 'hoje', aberto = null, rede = 'ok', instala = null, REDES = { ig: 'Instagram', tt: 'TikTok' };
+  var L = [], aba = 'hoje', aberto = null, rede = 'ok', instala = null, REDES = { ig: 'Instagram', tt: 'TikTok' }; var TU = null;
   var IC = {
     casa: 'M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z', cal: 'M4 5h16v16H4zM4 10h16M8 2v5M16 2v5', voto: 'M20 6L9 17l-5-5', baixa: 'M12 3v12M6 10l6 6 6-6M4 21h16', foto: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6', copia: 'M9 9h12v12H9zM5 15H3V3h12v2', manda: 'M4 12v8h16v-8M12 16V3M7 8l5-5 5 5',
     ig: 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17.5 6.5v.01', tt: 'M9 18a3 3 0 1 1-3-3h1M9 18V3h4c0 3 2 5 5 5', x: 'M18 6L6 18M6 6l12 12', seta: 'M9 5l7 7-7 7', lapis: 'M4 20h4L20 8l-4-4L4 16z', alerta: 'M12 3l10 18H2zM12 10v5M12 18v.01'
@@ -91,12 +91,13 @@
     } }, ico(m ? 'voto' : r, 26), h('span', {}, m ? 'Postado no ' + REDES[r] : 'Postei no ' + REDES[r]), m ? h('small', {}, quando(m.em)) : null);
   }
   function legenda(t, rot, i) { return h('div.lgd', {}, h('p.leg', {}, t), h('button.bt', { type: 'button', clique: function () { copia(t, 'Legenda copiada. Agora é só colar no post.'); } }, ico(i), rot)); }
-  function blocoVoto(v) {
+  function blocoVoto(v, r) {
+    r = r || { q: 'Este vídeo pode ser postado?', ok: 'Pode postar', aj: 'Quero mudar' };
     var meuV = resp(v.id, 'voto'), ta = h('textarea', { id: 'o-' + v.id, maxlength: 500, placeholder: 'O que mudar?' }); ta.value = E.obs[v.id] != null ? E.obs[v.id] : resp(v.id, 'obs');
     ta.addEventListener('input', function () { E.obs[v.id] = ta.value; salva(); });
     // pausa antes de gravar: com video tocando a tela nao redesenha, e o toque parecia nao ter feito nada
     function voto(x, rot, cl) { return h('button.bt.voto' + cl, { type: 'button', 'aria-pressed': meuV === x ? 'true' : 'false', clique: function () { [].forEach.call(document.querySelectorAll('video'), function (o) { o.pause(); }); poe(v.id, 'voto', meuV === x ? '' : x, function () { avisa(meuV === x ? 'Voto retirado.' : 'Anotado. Obrigado!'); }); } }, ico(x === 'ok' ? 'voto' : 'lapis'), rot); }
-    return h('section.passo', {}, h('h3', {}, 'Este vídeo pode ser postado?'), h('div.dois', {}, voto('ok', 'Pode postar', ''), voto('aj', 'Quero mudar', '.m')),
+    return h('section.passo', {}, r.q ? h('h3', {}, r.q) : null, h('div.dois', {}, voto('ok', r.ok, ''), voto('aj', r.aj, '.m')),
         meuV === 'aj' || ta.value ? h('div', {}, h('label', { 'for': 'o-' + v.id }, 'O que mudar?'), ta, h('button.bt', { type: 'button', clique: function () { var t = ta.value.trim(); poe(v.id, 'obs', t, function () { delete E.obs[v.id]; salva(); avisa('Recado enviado.'); }); } }, 'Enviar recado')) : null,
         resp(v.id, 'obs') ? h('ul.quemv', {}, h('li', {}, h('b', {}, 'Recado: '), '“' + resp(v.id, 'obs') + '”')) : null);
   }
@@ -114,6 +115,13 @@
   function cartaoVotar(v) {
     return h('article.cartao', { 'data-id': v.id }, cab(v), h('p.txt', {}, (v.pronto ? 'Já está com voz, música e capa. É do dia ' : 'Ainda está sem voz e sem música. É do dia ') + br(v.dia) + '.'), video(v), blocoVoto(v));
   }
+  /* a turma: personagens novos, cada um com a sua resposta (id p-nome) */
+  function semResposta() { return TU ? TU.p.filter(function (x) { return !resp(x.id, 'voto'); }).length : 0; }
+  function cartaoTurma() {
+    return h('article.cartao', { 'data-id': 'turma' }, h('div.ccab', {}, h('span.n', { 'aria-hidden': 'true' }, String(TU.p.length)), h('div', {}, h('h2', {}, TU.titulo), h('span.selo' + (semResposta() ? '.am' : '.ok'), {}, semResposta() ? 'Falta responder ' + semResposta() + ' de ' + TU.p.length : 'Todos já têm resposta'))),
+      h('p.txt', {}, TU.txt), video({ mp4: TU.mp4, capa: TU.capa, titulo: TU.titulo }),
+      TU.p.map(function (x, i) { return h('section.pessoa', { 'data-id': x.id }, h('div.quem', {}, h('img', { src: x.foto, alt: '', width: 92, height: 92, loading: 'lazy' }), h('div', {}, h('strong', {}, (i + 1) + '. ' + x.nome), h('span', {}, x.prof))), blocoVoto(x, { q: '', ok: 'Gostei', aj: 'Quero mudar' })); }));
+  }
   function cartao(v) { return v.pronto ? cartaoPostar(v) : cartaoVotar(v); }
   function linha(v) { return h('button.linha', { type: 'button', clique: function () { aberto = v.id; abre('Dia ' + br(v.dia), cartao(v)); } }, h('img', { src: v.capa, alt: '', width: 58, height: 84, loading: 'lazy' }), h('span', {}, h('strong', {}, v.titulo), selo(v)), ico('seta')); }
 
@@ -127,6 +135,7 @@
     if (E.fila.length && rede === 'fora') A.appendChild(h('div.nota', {}, 'Sem internet agora. Suas marcas estão guardadas neste aparelho e vão sozinhas quando a conexão voltar.'));
     var perd = L.filter(function (v) { return v.soNoDia && v.pronto && v.dia < H && !algum(v); }); if (aba === 'hoje' && perd.length) A.appendChild(h('div.nota.ve', {}, 'Passou do dia sem marcar: ' + perd.map(function (v) { return v.titulo; }).join(', ') + '.'));
     if (aba !== 'aprovar' && falta.length) A.appendChild(h('button.bt.p.irvotar', { type: 'button', clique: function () { document.querySelector('.abas [data-aba=aprovar]').click(); } }, ico('voto'), falta.length === 1 ? 'Falta aprovar 1 vídeo. Toque aqui' : 'Falta aprovar ' + falta.length + ' vídeos. Toque aqui'));
+    if (aba !== 'aprovar' && semResposta()) A.appendChild(h('button.bt.irvotar', { type: 'button', clique: function () { document.querySelector('.abas [data-aba=aprovar]').click(); } }, ico('voto'), 'Conheça os ' + TU.p.length + ' personagens novos'));
     var barra = $('barra'); barra.hidden = false;
     if (aba === 'hoje') { $('tit').textContent = 'Hoje, ' + br(H); $('sub').textContent = doDia.length ? (feitos === doDia.length ? 'Tudo postado. Parabéns!' : feitos + ' de ' + doDia.length + ' postados nas duas redes') : 'Nenhum vídeo marcado pra hoje'; barra.firstChild.style.width = (doDia.length ? 100 * feitos / doDia.length : 0) + '%'; }
     if (aba === 'todos') { $('tit').textContent = 'Todos os vídeos'; $('sub').textContent = tudo + ' de ' + L.length + ' postados nas duas redes'; barra.firstChild.style.width = 100 * tudo / L.length + '%'; }
@@ -136,7 +145,7 @@
     if (!aberto && (tocando || escreve) && T.dataset.aba === aba) { adiado = true; return; }
     adiado = false; T.dataset.aba = aba; var nos;
     if (aba === 'hoje') { nos = doDia.map(cartao); if (!nos.length) nos = [h('p.vazio', {}, 'Hoje não tem vídeo marcado. Veja a lista em “Todos”.')]; }
-    else if (aba === 'aprovar') nos = votar.length ? votar.map(cartaoVotar) : [h('p.vazio', {}, 'Nenhum vídeo esperando aprovação.')];
+    else if (aba === 'aprovar') nos = (TU ? [cartaoTurma()] : []).concat(votar.length ? votar.map(cartaoVotar) : TU ? [] : [h('p.vazio', {}, 'Nenhum vídeo esperando aprovação.')]);
     else { nos = []; var dias = {}; L.forEach(function (v) { (dias[v.dia] = dias[v.dia] || []).push(v); }); Object.keys(dias).sort().forEach(function (d) { nos.push(h('div.dia', {}, h('h2', {}, (d === H ? 'Hoje, ' : semana(d).replace(/^./, function (c) { return c.toUpperCase(); }) + ', ') + br(d)), h('span', {}, dias[d].filter(postado).length + ' de ' + dias[d].length))); dias[d].forEach(function (v) { nos.push(linha(v)); }); }); }
     var y0 = scrollY; T.replaceChildren.apply(T, nos); scrollTo(0, y0);
   }
@@ -147,6 +156,6 @@
   addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); instala = e; pinta(); });
   addEventListener('online', manda); document.addEventListener('visibilitychange', function () { if (!document.hidden) { manda(); pinta(); } }); setInterval(function () { if (!document.hidden) manda(); }, 25000);
 
-  fetch('videos.json?v=' + V, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (l) { L = l; pinta(); manda(); }).catch(function () { $('tela').replaceChildren(h('div.vazio', {}, h('p', {}, 'Não deu pra abrir a lista de vídeos.'), h('button.bt', { type: 'button', clique: function () { location.reload(); } }, 'Tentar de novo'))); });
+  fetch('videos.json?v=' + V, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (l) { L = l; pinta(); manda(); return fetch('turma.json?v=' + V, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (t) { if (t && t.p) { TU = t; $('tela').dataset.aba = ''; pinta(); } }).catch(function () {}); }).catch(function () { $('tela').replaceChildren(h('div.vazio', {}, h('p', {}, 'Não deu pra abrir a lista de vídeos.'), h('button.bt', { type: 'button', clique: function () { location.reload(); } }, 'Tentar de novo'))); });
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
 })();
