@@ -1,7 +1,7 @@
 /* Vídeos do Caixa: baixar, copiar a legenda, marcar onde postou e aprovar. As marcas ficam no guardador (worker caixa-videos) e aparecem em todos os aparelhos. Sem código e sem nome (26/12/2026). */
 (function () {
   'use strict';
-  var GUARDA = 'https://caixa-videos.volley-sync.workers.dev', V = '0ff5ccdd', CH = 'cs_videos_app_v2';
+  var GUARDA = 'https://caixa-videos.volley-sync.workers.dev', V = '42252e30', CH = 'cs_videos_app_v2';
   var $ = function (i) { return document.getElementById(i); };
   var E = { m: {}, fila: [], obs: {} };
   try { var g = JSON.parse(localStorage.getItem(CH)); if (g && typeof g === 'object') for (var k in E) if (g[k]) E[k] = g[k]; } catch (e) {}
@@ -91,6 +91,15 @@
     } }, ico(m ? 'voto' : r, 26), h('span', {}, m ? 'Postado no ' + REDES[r] : 'Postei no ' + REDES[r]), m ? h('small', {}, quando(m.em)) : null);
   }
   function legenda(t, rot, i) { return h('div.lgd', {}, h('p.leg', {}, t), h('button.bt', { type: 'button', clique: function () { copia(t, 'Legenda copiada. Agora é só colar no post.'); } }, ico(i), rot)); }
+  function blocoVoto(v) {
+    var meuV = resp(v.id, 'voto'), ta = h('textarea', { id: 'o-' + v.id, maxlength: 500, placeholder: 'O que mudar?' }); ta.value = E.obs[v.id] != null ? E.obs[v.id] : resp(v.id, 'obs');
+    ta.addEventListener('input', function () { E.obs[v.id] = ta.value; salva(); });
+    // pausa antes de gravar: com video tocando a tela nao redesenha, e o toque parecia nao ter feito nada
+    function voto(x, rot, cl) { return h('button.bt.voto' + cl, { type: 'button', 'aria-pressed': meuV === x ? 'true' : 'false', clique: function () { [].forEach.call(document.querySelectorAll('video'), function (o) { o.pause(); }); poe(v.id, 'voto', meuV === x ? '' : x, function () { avisa(meuV === x ? 'Voto retirado.' : 'Anotado. Obrigado!'); }); } }, ico(x === 'ok' ? 'voto' : 'lapis'), rot); }
+    return h('section.passo', {}, h('h3', {}, 'Este vídeo pode ser postado?'), h('div.dois', {}, voto('ok', 'Pode postar', ''), voto('aj', 'Quero mudar', '.m')),
+        meuV === 'aj' || ta.value ? h('div', {}, h('label', { 'for': 'o-' + v.id }, 'O que mudar?'), ta, h('button.bt', { type: 'button', clique: function () { var t = ta.value.trim(); poe(v.id, 'obs', t, function () { delete E.obs[v.id]; salva(); avisa('Recado enviado.'); }); } }, 'Enviar recado')) : null,
+        resp(v.id, 'obs') ? h('ul.quemv', {}, h('li', {}, h('b', {}, 'Recado: '), '“' + resp(v.id, 'obs') + '”')) : null);
+  }
   function cartaoPostar(v) {
     var fora = v.soNoDia && v.dia !== hoje() && !postado(v), b = null;
     if (podeMandar()) { b = h('button.bt', { type: 'button', clique: function () { compartilha(v, b); } }, ico('manda'), h('span', {}, prontos[v.id] ? 'Pronto: toque pra compartilhar' : 'Compartilhar')); }
@@ -100,16 +109,10 @@
     if (postado(v)) return h('article.cartao', { 'data-id': v.id }, cab(v), redes, h('details.mais', {}, h('summary', {}, 'Ver o vídeo e a legenda de novo'), video(v), baixar, copiar));
     return h('article.cartao', { 'data-id': v.id }, cab(v),
       fora ? h('p.nota' + (v.dia < hoje() ? '.ve' : ''), {}, v.dia < hoje() ? 'Este vídeo diz quantos dias faltam pra 2027, e o dia dele (' + br(v.dia) + ') passou. Não poste: avise o Gabriel.' : 'Este vídeo diz quantos dias faltam pra 2027. Poste só no dia ' + br(v.dia) + '.') : null,
-      video(v), baixar, copiar, h('section.passo', {}, h('h3', {}, h('b', {}, '3'), 'Marque onde postou'), redes));
+      video(v), v.ver && !algum(v) ? blocoVoto(v) : null, baixar, copiar, h('section.passo', {}, h('h3', {}, h('b', {}, '3'), 'Marque onde postou'), redes));
   }
   function cartaoVotar(v) {
-    var meuV = resp(v.id, 'voto'), ta = h('textarea', { id: 'o-' + v.id, maxlength: 500, placeholder: 'O que mudar?' }); ta.value = E.obs[v.id] != null ? E.obs[v.id] : resp(v.id, 'obs');
-    ta.addEventListener('input', function () { E.obs[v.id] = ta.value; salva(); });
-    function voto(x, rot, cl) { return h('button.bt.voto' + cl, { type: 'button', 'aria-pressed': meuV === x ? 'true' : 'false', clique: function () { poe(v.id, 'voto', meuV === x ? '' : x, function () { avisa(meuV === x ? 'Voto retirado.' : 'Anotado. Obrigado!'); }); } }, ico(x === 'ok' ? 'voto' : 'lapis'), rot); }
-    return h('article.cartao', { 'data-id': v.id }, cab(v), h('p.txt', {}, (v.pronto ? 'Já está com voz, música e capa. É do dia ' : 'Ainda está sem voz e sem música. É do dia ') + br(v.dia) + '.'), video(v),
-      h('section.passo', {}, h('h3', {}, 'Este vídeo pode ser postado?'), h('div.dois', {}, voto('ok', 'Pode postar', ''), voto('aj', 'Quero mudar', '.m')),
-        meuV === 'aj' || ta.value ? h('div', {}, h('label', { 'for': 'o-' + v.id }, 'O que mudar?'), ta, h('button.bt', { type: 'button', clique: function () { var t = ta.value.trim(); poe(v.id, 'obs', t, function () { delete E.obs[v.id]; salva(); avisa('Recado enviado.'); }); } }, 'Enviar recado')) : null,
-        resp(v.id, 'obs') ? h('ul.quemv', {}, h('li', {}, h('b', {}, 'Recado: '), '“' + resp(v.id, 'obs') + '”')) : null));
+    return h('article.cartao', { 'data-id': v.id }, cab(v), h('p.txt', {}, (v.pronto ? 'Já está com voz, música e capa. É do dia ' : 'Ainda está sem voz e sem música. É do dia ') + br(v.dia) + '.'), video(v), blocoVoto(v));
   }
   function cartao(v) { return v.pronto ? cartaoPostar(v) : cartaoVotar(v); }
   function linha(v) { return h('button.linha', { type: 'button', clique: function () { aberto = v.id; abre('Dia ' + br(v.dia), cartao(v)); } }, h('img', { src: v.capa, alt: '', width: 58, height: 84, loading: 'lazy' }), h('span', {}, h('strong', {}, v.titulo), selo(v)), ico('seta')); }
@@ -123,6 +126,7 @@
     var feitos = doDia.filter(postado).length, tudo = L.filter(postado).length, A = $('avisos'); A.replaceChildren();
     if (E.fila.length && rede === 'fora') A.appendChild(h('div.nota', {}, 'Sem internet agora. Suas marcas estão guardadas neste aparelho e vão sozinhas quando a conexão voltar.'));
     var perd = L.filter(function (v) { return v.soNoDia && v.pronto && v.dia < H && !algum(v); }); if (aba === 'hoje' && perd.length) A.appendChild(h('div.nota.ve', {}, 'Passou do dia sem marcar: ' + perd.map(function (v) { return v.titulo; }).join(', ') + '.'));
+    if (aba !== 'aprovar' && falta.length) A.appendChild(h('button.bt.p.irvotar', { type: 'button', clique: function () { document.querySelector('.abas [data-aba=aprovar]').click(); } }, ico('voto'), falta.length === 1 ? 'Falta aprovar 1 vídeo. Toque aqui' : 'Falta aprovar ' + falta.length + ' vídeos. Toque aqui'));
     var barra = $('barra'); barra.hidden = false;
     if (aba === 'hoje') { $('tit').textContent = 'Hoje, ' + br(H); $('sub').textContent = doDia.length ? (feitos === doDia.length ? 'Tudo postado. Parabéns!' : feitos + ' de ' + doDia.length + ' postados nas duas redes') : 'Nenhum vídeo marcado pra hoje'; barra.firstChild.style.width = (doDia.length ? 100 * feitos / doDia.length : 0) + '%'; }
     if (aba === 'todos') { $('tit').textContent = 'Todos os vídeos'; $('sub').textContent = tudo + ' de ' + L.length + ' postados nas duas redes'; barra.firstChild.style.width = 100 * tudo / L.length + '%'; }

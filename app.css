@@ -48,3 +48,4 @@ dialog{border:0;padding:0;width:100%;max-width:560px;height:100%;max-height:100%
 @media (max-width:350px){.dois{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .lgd+.lgd{margin-top:22px}
+.irvotar{width:100%;margin:14px 0 4px}
