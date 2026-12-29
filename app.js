@@ -1,16 +1,16 @@
 /* Vídeos do Caixa: baixar, copiar a legenda, marcar onde postou e aprovar. As marcas ficam no guardador (worker caixa-videos) e aparecem em todos os aparelhos. Sem código e sem nome (26/12/2026). */
 (function () {
   'use strict';
-  var GUARDA = 'https://caixa-videos.volley-sync.workers.dev', V = '6bd7dd7f', CH = 'cs_videos_app_v2';
+  var GUARDA = 'https://caixa-videos.volley-sync.workers.dev', V = '1337572a', CH = 'cs_videos_app_v2';
   var $ = function (i) { return document.getElementById(i); };
   var E = { m: {}, fila: [], obs: {} };
   try { var g = JSON.parse(localStorage.getItem(CH)); if (g && typeof g === 'object') for (var k in E) if (g[k]) E[k] = g[k]; } catch (e) {}
   function salva() { try { localStorage.setItem(CH, JSON.stringify(E)); } catch (e) {} }
   if (/[#&]c=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); // link antigo, do tempo do codigo
 
-  var L = [], vez = null, escolhi = false, passou = [], aba = /^#aprovar/.test(location.hash) ? 'aprovar' : 'hoje', aberto = null, rede = 'ok', instala = null, REDES = { ig: 'Instagram', tt: 'TikTok' }; var TU = null;
+  var L = [], vez = null, escolhi = false, passou = [], aba = /^#aprovar/.test(location.hash) ? 'aprovar' : /^#pessoas/.test(location.hash) ? 'pessoas' : 'hoje', aberto = null, rede = 'ok', instala = null, REDES = { ig: 'Instagram', tt: 'TikTok' }; var TU = null;
   var IC = {
-    casa: 'M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z', cal: 'M4 5h16v16H4zM4 10h16M8 2v5M16 2v5', voto: 'M20 6L9 17l-5-5', baixa: 'M12 3v12M6 10l6 6 6-6M4 21h16', foto: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6', copia: 'M9 9h12v12H9zM5 15H3V3h12v2', manda: 'M4 12v8h16v-8M12 16V3M7 8l5-5 5 5',
+    gente: 'M9 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M18 15c2.5 .6 4 2.6 4 6', casa: 'M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z', cal: 'M4 5h16v16H4zM4 10h16M8 2v5M16 2v5', voto: 'M20 6L9 17l-5-5', baixa: 'M12 3v12M6 10l6 6 6-6M4 21h16', foto: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6', copia: 'M9 9h12v12H9zM5 15H3V3h12v2', manda: 'M4 12v8h16v-8M12 16V3M7 8l5-5 5 5',
     ig: 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17.5 6.5v.01', tt: 'M9 18a3 3 0 1 1-3-3h1M9 18V3h4c0 3 2 5 5 5', x: 'M18 6L6 18M6 6l12 12', seta: 'M9 5l7 7-7 7', lapis: 'M4 20h4L20 8l-4-4L4 16z', alerta: 'M12 3l10 18H2zM12 10v5M12 18v.01'
   };
   function ico(n, t) { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); [['viewBox', '0 0 24 24'], ['width', t || 24], ['height', t || 24], ['fill', 'none'], ['stroke', 'currentColor'], ['stroke-width', 2.2], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round'], ['aria-hidden', 'true']].forEach(function (a) { s.setAttribute(a[0], a[1]); }); p.setAttribute('d', IC[n]); s.appendChild(p); return s; }
@@ -124,8 +124,8 @@
     var ta = h('textarea', { id: 'mudar', maxlength: 500, placeholder: 'Escreva aqui o que mudar' }); ta.value = E.obs[v.id] != null ? E.obs[v.id] : resp(v.id, 'obs'); ta.addEventListener('input', function () { E.obs[v.id] = ta.value; salva(); });
     abre('O que mudar?', h('div', {}, h('label', { 'for': 'mudar' }, v.titulo), ta, h('button.bt.p', { type: 'button', clique: function () { var x = ta.value.trim(); delete E.obs[v.id]; fecha(); poe(v.id, 'voto', 'aj'); if (x !== resp(v.id, 'obs')) poe(v.id, 'obs', x); avisa('Pedido enviado.'); proximo(v.id); } }, 'Enviar pedido')), true); ta.focus();
   }
-  function abreTurma() { aberto = 'turma'; abre('Personagens novos', cartaoTurma()); }
-  function botaoTurma() { return TU && semResposta() ? h('button.bt.irvotar', { type: 'button', clique: abreTurma }, ico('voto'), 'Conheça os ' + TU.p.length + ' personagens novos') : null; }
+  function vaiPara(a) { document.querySelector('.abas [data-aba=' + a + ']').click(); }
+  function botaoTurma() { return TU ? h('button.bt.irvotar', { type: 'button', clique: function () { vaiPara('pessoas'); } }, ico('gente'), 'Ver os personagens e trocar nomes') : null; }
   function telaVez(l) {
     var v = l.filter(function (x) { return x.id === vez; })[0] || l.filter(semVoto)[0]; if (!v) { vez = null; return [h('p.vazio', {}, l.length ? 'Pronto! Todos os vídeos já têm resposta. Pra mudar uma resposta, abra o vídeo em “Todos”.' : 'Nenhum vídeo esperando aprovação.'), botaoTurma()].filter(Boolean); }
     vez = v.id; var r = resp(v.id, 'voto'), obs = resp(v.id, 'obs');
@@ -137,11 +137,17 @@
     return h('article.cartao', { 'data-id': v.id }, cab(v), h('p.txt', {}, (v.pronto ? 'Já está com voz, música e capa. É do dia ' : 'Ainda está sem voz e sem música. É do dia ') + br(v.dia) + '.'), video(v), blocoVoto(v));
   }
   /* a turma: personagens novos, cada um com a sua resposta (id p-nome) */
-  function semResposta() { return TU ? TU.p.filter(function (x) { return !resp(x.id, 'voto'); }).length : 0; }
-  function cartaoTurma() {
-    return h('article.cartao', { 'data-id': 'turma' }, h('div.ccab', {}, h('span.n', { 'aria-hidden': 'true' }, String(TU.p.length)), h('div', {}, h('h2', {}, TU.titulo), h('span.selo' + (semResposta() ? '.am' : '.ok'), {}, semResposta() ? 'Falta responder ' + semResposta() + ' de ' + TU.p.length : 'Todos já têm resposta'))),
-      h('p.txt', {}, TU.txt), video({ mp4: TU.mp4, capa: TU.capa, titulo: TU.titulo }),
-      TU.p.map(function (x, i) { return h('section.pessoa', { 'data-id': x.id }, h('div.quem', {}, h('img', { src: x.foto, alt: '', width: 92, height: 92, loading: 'lazy' }), h('div', {}, h('strong', {}, (i + 1) + '. ' + x.nome), h('span', {}, x.prof))), blocoVoto(x, { q: '', ok: 'Gostei', aj: 'Quero mudar' })); }));
+  // nome novo: marca n-ID, campo obs (o guardador ja aceita). Vazio = volta o nome de antes. So depois disso a voz fala o nome no video.
+  function nomeNovo(x) { return resp('n-' + x.id.slice(2), 'obs'); }
+  function trocaNome(x, onde) {
+    var i = h('input', { id: 'nome-' + x.id, maxlength: 30, value: nomeNovo(x) || x.nome, autocomplete: 'off', autocapitalize: 'words' });
+    function grava() { var t = i.value.replace(/\s+/g, ' ').trim(), velho = nomeNovo(x); i.blur(); if (t === x.nome) t = ''; $('tela').dataset.aba = ''; if (t !== velho) poe('n-' + x.id.slice(2), 'obs', t); else pinta(); avisa(t ? 'Nome trocado: ' + t : 'Ficou o nome ' + x.nome + '.'); }
+    i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); grava(); } });
+    onde.replaceChildren(h('label', { 'for': 'nome-' + x.id }, 'Qual vai ser o nome?'), i, h('div.dois', {}, h('button.bt.p', { type: 'button', clique: grava }, 'Salvar'), h('button.bt', { type: 'button', clique: function () { i.blur(); $('tela').dataset.aba = ''; pinta(); } }, 'Cancelar'))); i.focus(); i.select();
+  }
+  function cartaoPessoa(x) {
+    var n = nomeNovo(x), on = h('div.nomear', {}); on.appendChild(h('button.bt.trocar', { type: 'button', clique: function () { trocaNome(x, on); } }, ico('lapis'), 'Trocar o nome'));
+    return h('article.cartao.pessoa', { 'data-id': x.id }, h('div.quem', {}, h('img', { src: x.foto, alt: '', width: 112, height: 112, loading: 'lazy' }), h('div', {}, h('strong', {}, n || x.nome), h('span', {}, x.prof), n ? h('small', {}, 'Antes: ' + x.nome) : null)), on, blocoVoto(x, { q: '', ok: 'Gostei', aj: 'Quero mudar' }));
   }
   function cartao(v) { return v.pronto ? cartaoPostar(v) : cartaoVotar(v); }
   function linha(v) { return h('button.linha', { type: 'button', clique: function () { aberto = v.id; abre('Dia ' + br(v.dia), cartao(v)); } }, h('img', { src: v.capa, alt: '', width: 58, height: 84, loading: 'lazy' }), h('span', {}, h('strong', {}, v.titulo), selo(v)), ico('seta')); }
@@ -150,29 +156,31 @@
     if (!L.length) return;
     var H = hoje(), T = $('tela'), doDia = L.filter(function (v) { return v.dia === H; }), votar = praVotar(), falta = votar.filter(semVoto); document.body.classList.toggle('votando', aba === 'aprovar');
     var tocando = [].some.call(document.querySelectorAll('video'), function (x) { return !x.paused && !x.ended; }), escreve = document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName);
-    var bs = document.querySelectorAll('.abas button'); [['hoje', 'casa', 'Hoje', doDia.filter(function (v) { return v.pronto && !postado(v); }).length], ['todos', 'cal', 'Todos', 0], ['aprovar', 'voto', 'Aprovar', falta.length]].forEach(function (a, i) { bs[i].replaceChildren(ico(a[1]), a[2]); if (a[3]) bs[i].appendChild(h('em', { 'aria-label': a[3] + ' faltando' }, String(a[3]))); if (aba === a[0]) bs[i].setAttribute('aria-current', 'page'); else bs[i].removeAttribute('aria-current'); });
+    var bs = document.querySelectorAll('.abas button'); [['hoje', 'casa', 'Hoje', doDia.filter(function (v) { return v.pronto && !postado(v); }).length], ['todos', 'cal', 'Todos', 0], ['aprovar', 'voto', 'Aprovar', falta.length], ['pessoas', 'gente', 'Pessoas', 0]].forEach(function (a, i) { bs[i].replaceChildren(ico(a[1]), a[2]); if (a[3]) bs[i].appendChild(h('em', { 'aria-label': a[3] + ' faltando' }, String(a[3]))); if (aba === a[0]) bs[i].setAttribute('aria-current', 'page'); else bs[i].removeAttribute('aria-current'); });
     $('eu').hidden = !instala;
     var feitos = doDia.filter(postado).length, tudo = L.filter(postado).length, A = $('avisos'); A.replaceChildren();
     if (E.fila.length && rede === 'fora') A.appendChild(h('div.nota', {}, 'Sem internet agora. Suas marcas estão guardadas neste aparelho e vão sozinhas quando a conexão voltar.'));
     var perd = L.filter(function (v) { return v.soNoDia && v.pronto && v.dia < H && !algum(v); }); if (aba === 'hoje' && perd.length) A.appendChild(h('div.nota.ve', {}, 'Passou do dia sem marcar: ' + perd.map(function (v) { return v.titulo; }).join(', ') + '.'));
-    if (aba !== 'aprovar' && falta.length) A.appendChild(h('button.bt.p.irvotar', { type: 'button', clique: function () { document.querySelector('.abas [data-aba=aprovar]').click(); } }, ico('voto'), falta.length === 1 ? 'Falta aprovar 1 vídeo. Toque aqui' : 'Falta aprovar ' + falta.length + ' vídeos. Toque aqui'));
-    if (aba !== 'aprovar' && botaoTurma()) A.appendChild(botaoTurma());
+    if (aba !== 'aprovar' && aba !== 'pessoas' && falta.length) A.appendChild(h('button.bt.p.irvotar', { type: 'button', clique: function () { document.querySelector('.abas [data-aba=aprovar]').click(); } }, ico('voto'), falta.length === 1 ? 'Falta aprovar 1 vídeo. Toque aqui' : 'Falta aprovar ' + falta.length + ' vídeos. Toque aqui'));
+    if (aba === 'hoje' && botaoTurma()) A.appendChild(botaoTurma());
     var barra = $('barra'); barra.hidden = false;
     if (aba === 'hoje') { $('tit').textContent = 'Hoje, ' + br(H); $('sub').textContent = doDia.length ? (feitos === doDia.length ? 'Tudo postado. Parabéns!' : feitos + ' de ' + doDia.length + ' postados nas duas redes') : 'Nenhum vídeo marcado pra hoje'; barra.firstChild.style.width = (doDia.length ? 100 * feitos / doDia.length : 0) + '%'; }
+    if (aba === 'pessoas') { $('tit').textContent = 'Personagens'; $('sub').textContent = TU ? 'São ' + TU.p.length + '. Toque em “Trocar o nome” pra mudar.' : ''; barra.hidden = true; }
     if (aba === 'todos') { $('tit').textContent = 'Todos os vídeos'; $('sub').textContent = tudo + ' de ' + L.length + ' postados nas duas redes'; barra.firstChild.style.width = 100 * tudo / L.length + '%'; }
     if (aba === 'aprovar') { $('tit').textContent = falta.length ? 'Este vídeo pode ser postado?' : 'Pra aprovar'; $('sub').textContent = !votar.length ? 'Nada esperando' : falta.length ? (falta.length === 1 ? 'Falta 1 vídeo' : 'Faltam ' + falta.length + ' vídeos') : 'Todos já têm resposta'; barra.firstChild.style.width = (votar.length ? 100 * (votar.length - falta.length) / votar.length : 100) + '%'; }
     // com video tocando ou texto sendo escrito, nao redesenha a lista (cortaria o video ou o texto)
-    if (aberto) { if (!tocando && !escreve) { var v0 = L.filter(function (v) { return v.id === aberto; })[0], y = F.scrollTop; $('fcorpo').replaceChildren(aberto === 'turma' ? cartaoTurma() : cartao(v0)); F.scrollTop = y; } }
+    if (aberto) { if (!tocando && !escreve) { var v0 = L.filter(function (v) { return v.id === aberto; })[0], y = F.scrollTop; $('fcorpo').replaceChildren(cartao(v0)); F.scrollTop = y; } }
     if (!aberto && (tocando || escreve) && T.dataset.aba === aba) { adiado = true; return; }
     // a tela monta antes de as respostas chegarem: se o video da vez ja foi respondido ou postado, passa pro proximo (menos quando a pessoa tocou em Voltar)
     if (aba === 'aprovar' && vez && !escolhi && !falta.some(function (v) { return v.id === vez; })) vez = null;
     // aba Aprovar: se nada mudou neste video, nao redesenha (o video pausado voltaria pro comeco)
-    var ch = aba === 'aprovar' ? [vez, resp(vez, 'voto'), resp(vez, 'obs'), semResposta() > 0, falta.length > 0].join('|') : ''; if (!aberto && ch && vez && T.dataset.aba === aba && T.dataset.vez === ch) { adiado = false; return; }
+    var ch = aba === 'aprovar' ? [vez, resp(vez, 'voto'), resp(vez, 'obs'), falta.length > 0].join('|') : ''; if (!aberto && ch && vez && T.dataset.aba === aba && T.dataset.vez === ch) { adiado = false; return; }
     adiado = false; T.dataset.aba = aba; var nos;
     if (aba === 'hoje') { nos = doDia.map(cartao); if (!nos.length) nos = [h('p.vazio', {}, 'Hoje não tem vídeo marcado. Veja a lista em “Todos”.')]; }
     else if (aba === 'aprovar') nos = telaVez(votar);
+    else if (aba === 'pessoas') nos = TU ? TU.p.map(cartaoPessoa) : [h('p.vazio', {}, 'Abrindo os personagens…')];
     else { nos = []; var dias = {}; L.forEach(function (v) { (dias[v.dia] = dias[v.dia] || []).push(v); }); Object.keys(dias).sort().forEach(function (d) { nos.push(h('div.dia', {}, h('h2', {}, (d === H ? 'Hoje, ' : semana(d).replace(/^./, function (c) { return c.toUpperCase(); }) + ', ') + br(d)), h('span', {}, dias[d].filter(postado).length + ' de ' + dias[d].length))); dias[d].forEach(function (v) { nos.push(linha(v)); }); }); }
-    T.dataset.vez = aba === 'aprovar' ? [vez, resp(vez, 'voto'), resp(vez, 'obs'), semResposta() > 0, falta.length > 0].join('|') : ''; var y0 = scrollY; T.replaceChildren.apply(T, nos); scrollTo(0, y0);
+    T.dataset.vez = aba === 'aprovar' ? [vez, resp(vez, 'voto'), resp(vez, 'obs'), falta.length > 0].join('|') : ''; var y0 = scrollY; T.replaceChildren.apply(T, nos); scrollTo(0, y0);
   }
   var adiado = false; document.addEventListener('pause', function () { setTimeout(function () { if (adiado) pinta(); }, 300); }, true); document.addEventListener('focusout', function () { setTimeout(function () { if (adiado) pinta(); }, 300); });
   document.addEventListener('play', function (e) { [].forEach.call(document.querySelectorAll('video'), function (o) { if (o !== e.target) o.pause(); }); }, true);

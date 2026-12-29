@@ -60,3 +60,6 @@ dialog{border:0;padding:0;width:100%;max-width:560px;height:100%;max-height:100%
 dialog.curta{margin:12px auto auto}
 .cartao>.passo:has(>.dois>.voto){border-top:0;padding-top:0}
 .votando .toast{bottom:calc(190px + env(safe-area-inset-bottom))}
+/* aba Pessoas: foto, nome, profissao e trocar o nome */
+.cartao.pessoa{border-top:0;margin-top:0;padding-top:18px}.pessoa .quem img{width:112px;height:112px}.pessoa .quem strong{font-size:1.4375rem;line-height:1.2;overflow-wrap:anywhere}.pessoa .quem small{display:block;margin-top:4px;color:var(--ok);font-weight:700;font-size:.9375rem}
+.nomear{margin-top:14px}.nomear label{margin-top:0}.nomear .dois{margin-top:10px}.trocar{border-color:var(--navy2);color:var(--navy2)}.nomear input{font-size:1.1875rem;font-weight:700}
