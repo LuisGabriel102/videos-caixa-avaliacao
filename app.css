@@ -58,4 +58,5 @@ dialog{border:0;padding:0;width:100%;max-width:560px;height:100%;max-height:100%
 .pula{display:flex;justify-content:center;gap:12px;margin-top:6px}.pula button{min-height:48px;padding:0 20px;border:0;background:none;font-weight:700;color:var(--navy2);border-radius:14px}.pula button:disabled{visibility:hidden}
 .decide{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));z-index:19;background:rgba(255,255,255,.97);border-top:1px solid var(--linha);padding:10px 0}.decide .larg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.decide .bt{margin:0;min-height:76px;font-size:1.0625rem}.decide .bt.p{background:var(--verde);border-color:var(--verde);color:#fff}
 dialog.curta{margin:12px auto auto}
+.cartao>.passo:has(>.dois>.voto){border-top:0;padding-top:0}
 .votando .toast{bottom:calc(190px + env(safe-area-inset-bottom))}
