@@ -1,5 +1,5 @@
 // Guarda so a casca do app (pra abrir rapido e sem internet). Video nunca entra aqui. Rede primeiro: versao nova aparece sozinha.
-var C = 'caixa-videos-20765756', CASCA = ['./', 'app.css?v=20765756', 'app.js?v=20765756', 'videos.json?v=20765756', 'turma.json?v=20765756', 'fonts/dm-sans-latin.woff2', 'icones/icone-192.png'];
+var C = 'caixa-videos-f5eb9af5', CASCA = ['./', 'app.css?v=f5eb9af5', 'app.js?v=f5eb9af5', 'videos.json?v=f5eb9af5', 'turma.json?v=f5eb9af5', 'fonts/dm-sans-latin.woff2', 'icones/icone-192.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(C).then(function (c) { return c.addAll(CASCA); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n.indexOf('caixa-videos-') === 0 && n !== C; }).map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener('fetch', function (e) {
