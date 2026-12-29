@@ -1,7 +1,7 @@
 /* Vídeos do Caixa: baixar, copiar a legenda, marcar onde postou e aprovar. As marcas ficam no guardador (worker caixa-videos) e aparecem em todos os aparelhos. Sem código e sem nome (26/12/2026). */
 (function () {
   'use strict';
-  var GUARDA = 'https://caixa-videos.volley-sync.workers.dev', V = '1337572a', CH = 'cs_videos_app_v2';
+  var GUARDA = 'https://caixa-videos.volley-sync.workers.dev', V = '4350f950', CH = 'cs_videos_app_v2';
   var $ = function (i) { return document.getElementById(i); };
   var E = { m: {}, fila: [], obs: {} };
   try { var g = JSON.parse(localStorage.getItem(CH)); if (g && typeof g === 'object') for (var k in E) if (g[k]) E[k] = g[k]; } catch (e) {}
@@ -147,7 +147,7 @@
   }
   function cartaoPessoa(x) {
     var n = nomeNovo(x), on = h('div.nomear', {}); on.appendChild(h('button.bt.trocar', { type: 'button', clique: function () { trocaNome(x, on); } }, ico('lapis'), 'Trocar o nome'));
-    return h('article.cartao.pessoa', { 'data-id': x.id }, h('div.quem', {}, h('img', { src: x.foto, alt: '', width: 112, height: 112, loading: 'lazy' }), h('div', {}, h('strong', {}, n || x.nome), h('span', {}, x.prof), n ? h('small', {}, 'Antes: ' + x.nome) : null)), on, blocoVoto(x, { q: '', ok: 'Gostei', aj: 'Quero mudar' }));
+    return h('article.cartao.pessoa', { 'data-id': x.id }, h('div.quem', {}, h('img', { src: x.foto, alt: '', width: 112, height: 112, loading: 'lazy' }), h('div', {}, h('strong', {}, n || x.nome), h('span', {}, x.prof), n ? h('small', {}, 'Antes: ' + x.nome) : x.antes ? h('small', {}, 'Nome trocado. Antes: ' + x.antes) : null)), on, x.antes && resp(x.id, 'obs') === x.nome ? null : blocoVoto(x, { q: '', ok: 'Gostei', aj: 'Quero mudar' }));
   }
   function cartao(v) { return v.pronto ? cartaoPostar(v) : cartaoVotar(v); }
   function linha(v) { return h('button.linha', { type: 'button', clique: function () { aberto = v.id; abre('Dia ' + br(v.dia), cartao(v)); } }, h('img', { src: v.capa, alt: '', width: 58, height: 84, loading: 'lazy' }), h('span', {}, h('strong', {}, v.titulo), selo(v)), ico('seta')); }

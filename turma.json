@@ -8,157 +8,301 @@
    "id": "p-ana",
    "nome": "Ana",
    "prof": "Confeiteira",
-   "foto": "capas/p-ana-c3e7e4f0.jpg"
+   "foto": "capas/p-ana-5a5bee84.jpg"
   },
   {
    "id": "p-fernando",
-   "nome": "Fernando",
+   "nome": "Petrúcio",
    "prof": "Eletricista",
-   "foto": "capas/p-fernando-3b3b0d4d.jpg"
+   "antes": "Fernando",
+   "foto": "capas/p-fernando-90b44174.jpg"
   },
   {
    "id": "p-bia",
-   "nome": "Bia",
+   "nome": "Thay",
    "prof": "Manicure",
-   "foto": "capas/p-bia-032a6f1e.jpg"
+   "antes": "Bia",
+   "foto": "capas/p-bia-9bc3c08b.jpg"
   },
   {
    "id": "p-lucia",
-   "nome": "Lúcia",
+   "nome": "Isa",
    "prof": "Loja de roupa",
-   "foto": "capas/p-lucia-774551ec.jpg"
+   "antes": "Lúcia",
+   "foto": "capas/p-lucia-4b1ca38b.jpg"
   },
   {
    "id": "p-cida",
    "nome": "Dona Cida",
    "prof": "Marmitas",
-   "foto": "capas/p-cida-aba15d18.jpg"
+   "foto": "capas/p-cida-297dc1ff.jpg"
   },
   {
    "id": "p-juliano",
-   "nome": "Juliano",
+   "nome": "Geovani",
    "prof": "Barbeiro",
-   "foto": "capas/p-juliano-c2a42713.jpg"
+   "antes": "Juliano",
+   "foto": "capas/p-juliano-765e75ee.jpg"
   },
   {
    "id": "p-marta",
-   "nome": "Dona Marta",
+   "nome": "Joana",
    "prof": "Costureira",
-   "foto": "capas/p-marta-c6847e6a.jpg"
+   "antes": "Dona Marta",
+   "foto": "capas/p-marta-e6771661.jpg"
   },
   {
    "id": "p-tonho",
    "nome": "Tonho",
    "prof": "Mecânico de moto",
-   "foto": "capas/p-tonho-6d60e2da.jpg"
+   "foto": "capas/p-tonho-81ae06d1.jpg"
   },
   {
    "id": "p-rafa",
    "nome": "Rafa",
    "prof": "Entregador",
-   "foto": "capas/p-rafa-420730b0.jpg"
+   "foto": "capas/p-rafa-cf1a9072.jpg"
   },
   {
    "id": "p-camila",
    "nome": "Camila",
    "prof": "Fotógrafa",
-   "foto": "capas/p-camila-f23e2c38.jpg"
+   "foto": "capas/p-camila-d4ab125d.jpg"
   },
   {
    "id": "p-paulo",
-   "nome": "Paulo",
+   "nome": "Nil",
    "prof": "Pintor",
-   "foto": "capas/p-paulo-b749441f.jpg"
+   "antes": "Paulo",
+   "foto": "capas/p-paulo-fda71f13.jpg"
   },
   {
    "id": "p-nina",
    "nome": "Nina",
    "prof": "Sorveteira",
-   "foto": "capas/p-nina-7762d06d.jpg"
+   "foto": "capas/p-nina-0e2dc37f.jpg"
   },
   {
    "id": "p-palpite",
    "nome": "Seu Palpite",
    "prof": "Sapateiro",
-   "foto": "capas/p-palpite-20b6c52a.jpg"
+   "foto": "capas/p-palpite-44af94fb.jpg"
   },
   {
    "id": "p-edu",
    "nome": "Edu",
    "prof": "Conserto de bicicleta",
-   "foto": "capas/p-edu-44869cb9.jpg"
+   "foto": "capas/p-edu-ab18c866.jpg"
   },
   {
    "id": "p-kleber",
    "nome": "Kleber",
    "prof": "Piscineiro",
-   "foto": "capas/p-kleber-fcdab736.jpg"
+   "foto": "capas/p-kleber-73780d0c.jpg"
   },
   {
    "id": "p-tobias",
    "nome": "Seu Tobias",
    "prof": "Banca de jornal",
-   "foto": "capas/p-tobias-967fe737.jpg"
+   "foto": "capas/p-tobias-a30b00f7.jpg"
   },
   {
    "id": "p-dalva",
    "nome": "Dalva",
    "prof": "Diarista",
-   "foto": "capas/p-dalva-c6f7a9fa.jpg"
+   "foto": "capas/p-dalva-2fbca710.jpg"
   },
   {
    "id": "p-luana",
    "nome": "Luana",
    "prof": "Guia de turismo",
-   "foto": "capas/p-luana-d35aed1c.jpg"
+   "foto": "capas/p-luana-da2c24e2.jpg"
   },
   {
    "id": "p-ze",
    "nome": "Zé Pneu",
    "prof": "Borracheiro",
-   "foto": "capas/p-ze-416a84c2.jpg"
+   "foto": "capas/p-ze-cdaad510.jpg"
   },
   {
    "id": "p-abel",
    "nome": "Seu Abel",
    "prof": "Estofador",
-   "foto": "capas/p-abel-9f7583d3.jpg"
+   "foto": "capas/p-abel-77d978e8.jpg"
   },
   {
    "id": "p-beto",
    "nome": "Beto",
    "prof": "Conserto de celular",
-   "foto": "capas/p-beto-eb0b7919.jpg"
+   "foto": "capas/p-beto-79101f89.jpg"
   },
   {
    "id": "p-teca",
    "nome": "Teca",
    "prof": "Maquiadora",
-   "foto": "capas/p-teca-28b02f87.jpg"
+   "foto": "capas/p-teca-8a605524.jpg"
   },
   {
    "id": "p-quiteria",
    "nome": "Dona Quitéria",
    "prof": "Verdureira",
-   "foto": "capas/p-quiteria-d47cd976.jpg"
+   "foto": "capas/p-quiteria-6aca8590.jpg"
   },
   {
    "id": "p-katia",
    "nome": "Kátia",
    "prof": "Professora particular",
-   "foto": "capas/p-katia-ea9adc74.jpg"
+   "foto": "capas/p-katia-6bd41791.jpg"
   },
   {
    "id": "p-raimundo",
    "nome": "Seu Raimundo",
    "prof": "Sanfoneiro",
-   "foto": "capas/p-raimundo-f358b881.jpg"
+   "foto": "capas/p-raimundo-afc57dbc.jpg"
   },
   {
    "id": "p-perola",
    "nome": "Pérola",
    "prof": "Bijuterias",
-   "foto": "capas/p-perola-a9d4fc87.jpg"
+   "foto": "capas/p-perola-49f4d6d2.jpg"
+  },
+  {
+   "id": "p-marcao",
+   "nome": "Marcão",
+   "prof": "Marceneiro",
+   "foto": "capas/p-marcao-cdd5bc51.jpg"
+  },
+  {
+   "id": "p-berta",
+   "nome": "Dona Berta",
+   "prof": "Queijeira",
+   "foto": "capas/p-berta-e18105b8.jpg"
+  },
+  {
+   "id": "p-cleide",
+   "nome": "Cleide",
+   "prof": "Salgados",
+   "foto": "capas/p-cleide-f20b7f33.jpg"
+  },
+  {
+   "id": "p-wesley",
+   "nome": "Wesley",
+   "prof": "Lava-jato",
+   "foto": "capas/p-wesley-be2c6131.jpg"
+  },
+  {
+   "id": "p-nilo",
+   "nome": "Nilo",
+   "prof": "Pizza em casa",
+   "foto": "capas/p-nilo-1b767a4d.jpg"
+  },
+  {
+   "id": "p-ademir",
+   "nome": "Ademir",
+   "prof": "Guincho",
+   "foto": "capas/p-ademir-5699ee63.jpg"
+  },
+  {
+   "id": "p-zuleide",
+   "nome": "Zuleide",
+   "prof": "Crochê",
+   "foto": "capas/p-zuleide-59d7e488.jpg"
+  },
+  {
+   "id": "p-janaina",
+   "nome": "Janaína",
+   "prof": "Peixaria",
+   "foto": "capas/p-janaina-b5b6596e.jpg"
+  },
+  {
+   "id": "p-gildo",
+   "nome": "Seu Gildo",
+   "prof": "Barqueiro",
+   "foto": "capas/p-gildo-233bc44f.jpg"
+  },
+  {
+   "id": "p-soraia",
+   "nome": "Soraia",
+   "prof": "Tatuadora",
+   "foto": "capas/p-soraia-cab84b16.jpg"
+  },
+  {
+   "id": "p-caio",
+   "nome": "Caio",
+   "prof": "Mudanças",
+   "foto": "capas/p-caio-9ca6f846.jpg"
+  },
+  {
+   "id": "p-filo",
+   "nome": "Dona Filó",
+   "prof": "Pensão",
+   "foto": "capas/p-filo-f8a68bee.jpg"
+  },
+  {
+   "id": "p-amadeu",
+   "nome": "Seu Amadeu",
+   "prof": "Sebo de livros",
+   "foto": "capas/p-amadeu-e51064d6.jpg"
+  },
+  {
+   "id": "p-ritinha",
+   "nome": "Ritinha",
+   "prof": "Doces e balas",
+   "foto": "capas/p-ritinha-b9fc50e0.jpg"
+  },
+  {
+   "id": "p-fabio",
+   "nome": "Fábio",
+   "prof": "Filmagem",
+   "foto": "capas/p-fabio-2d44dd0b.jpg"
+  },
+  {
+   "id": "p-neide",
+   "nome": "Dona Neide",
+   "prof": "Floricultura",
+   "foto": "capas/p-neide-cc021747.jpg"
+  },
+  {
+   "id": "p-vanessa",
+   "nome": "Vanessa",
+   "prof": "Bolsas de couro",
+   "foto": "capas/p-vanessa-aea3319b.jpg"
+  },
+  {
+   "id": "p-rosana",
+   "nome": "Rosana",
+   "prof": "Animação de eventos",
+   "foto": "capas/p-rosana-1cfc75fe.jpg"
+  },
+  {
+   "id": "p-taina",
+   "nome": "Tainá",
+   "prof": "Cerâmica",
+   "foto": "capas/p-taina-b6d08855.jpg"
+  },
+  {
+   "id": "p-bruna",
+   "nome": "Bruna",
+   "prof": "Velas artesanais",
+   "foto": "capas/p-bruna-4738d776.jpg"
+  },
+  {
+   "id": "p-gloria",
+   "nome": "Glória",
+   "prof": "Cabeleireira",
+   "foto": "capas/p-gloria-438b3ade.jpg"
+  },
+  {
+   "id": "p-firmino",
+   "nome": "Seu Firmino",
+   "prof": "Mel",
+   "foto": "capas/p-firmino-ef442c81.jpg"
+  },
+  {
+   "id": "p-bras",
+   "nome": "Seu Brás",
+   "prof": "Churrasco em casa",
+   "foto": "capas/p-bras-e5c7e212.jpg"
   }
  ]
 }
