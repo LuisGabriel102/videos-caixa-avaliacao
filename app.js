@@ -1,7 +1,7 @@
 /* Vídeos do Caixa: baixar, copiar a legenda, marcar onde postou e aprovar. As marcas ficam no guardador (worker caixa-videos) e aparecem em todos os aparelhos. Sem código e sem nome (26/12/2026). */
 (function () {
   'use strict';
-  var GUARDA = 'https://caixa-videos.volley-sync.workers.dev', V = '4350f950', CH = 'cs_videos_app_v2';
+  var GUARDA = 'https://caixa-videos.volley-sync.workers.dev', V = '1dc783ec', CH = 'cs_videos_app_v2';
   var $ = function (i) { return document.getElementById(i); };
   var E = { m: {}, fila: [], obs: {} };
   try { var g = JSON.parse(localStorage.getItem(CH)); if (g && typeof g === 'object') for (var k in E) if (g[k]) E[k] = g[k]; } catch (e) {}
@@ -80,7 +80,15 @@
     else if (v.dia <= hoje()) t = 'Pronto pra postar'; else t = 'Poste em ' + br(v.dia);
     return h('span.selo' + (c ? '.' + c : ''), {}, i ? ico(i, 16) : null, t);
   }
-  function video(v) { return h('video.play', { src: v.mp4, poster: v.capa, controls: true, playsinline: true, preload: 'none', 'aria-label': 'Vídeo: ' + v.titulo }); }
+  // 30/12: video sem voz mora no Google Drive. A capa aparece na hora; no toque entra o player do Drive, dentro da pagina.
+  function para() { [].forEach.call(document.querySelectorAll('video'), function (o) { o.pause(); }); [].forEach.call(document.querySelectorAll('.dv'), function (d) { var f = d.querySelector('iframe'); if (f) { f.remove(); d.classList.remove('tocando'); } }); }
+  function doDrive() { return !!document.querySelector('.dv iframe'); }
+  function cabe() { [].forEach.call(document.querySelectorAll('.dv iframe'), function (f) { f.style.transform = 'scale(' + f.parentNode.clientWidth / 360 + ')'; }); }
+  addEventListener('resize', cabe);
+  function video(v) {
+    if (v.drive) { var d = h('div.play.dv', {}, h('button', { type: 'button', 'aria-label': 'Tocar o vídeo: ' + v.titulo, clique: function () { para(); d.appendChild(h('iframe', { src: 'https://drive.google.com/file/d/' + v.drive + '/preview?autoplay=1', title: 'Vídeo: ' + v.titulo, allow: 'autoplay; fullscreen', allowfullscreen: true })); d.classList.add('tocando'); cabe(); } }, h('img', { src: v.capa, alt: '' }), h('i', { 'aria-hidden': 'true' }))); return d; }
+    return h('video.play', { src: v.mp4, poster: v.capa, controls: true, playsinline: true, preload: 'none', 'aria-label': 'Vídeo: ' + v.titulo });
+  }
   function cab(v) { return h('div.ccab', {}, h('span.n', { 'aria-hidden': 'true' }, String(v.n)), h('div', {}, h('h2', {}, v.titulo), selo(v))); }
   function botaoRede(v, r) {
     var m = marca(v.id, r);
@@ -96,7 +104,7 @@
     var meuV = resp(v.id, 'voto'), ta = h('textarea', { id: 'o-' + v.id, maxlength: 500, placeholder: 'O que mudar?' }); ta.value = E.obs[v.id] != null ? E.obs[v.id] : resp(v.id, 'obs');
     ta.addEventListener('input', function () { E.obs[v.id] = ta.value; salva(); });
     // pausa antes de gravar: com video tocando a tela nao redesenha, e o toque parecia nao ter feito nada
-    function voto(x, rot, cl) { return h('button.bt.voto' + cl, { type: 'button', 'aria-pressed': meuV === x ? 'true' : 'false', clique: function () { [].forEach.call(document.querySelectorAll('video'), function (o) { o.pause(); }); poe(v.id, 'voto', meuV === x ? '' : x, function () { avisa(meuV === x ? 'Voto retirado.' : 'Anotado. Obrigado!'); }); } }, ico(x === 'ok' ? 'voto' : 'lapis'), rot); }
+    function voto(x, rot, cl) { return h('button.bt.voto' + cl, { type: 'button', 'aria-pressed': meuV === x ? 'true' : 'false', clique: function () { para(); poe(v.id, 'voto', meuV === x ? '' : x, function () { avisa(meuV === x ? 'Voto retirado.' : 'Anotado. Obrigado!'); }); } }, ico(x === 'ok' ? 'voto' : 'lapis'), rot); }
     return h('section.passo', {}, r.q ? h('h3', {}, r.q) : null, h('div.dois', {}, voto('ok', r.ok, ''), voto('aj', r.aj, '.m')),
         meuV === 'aj' || ta.value ? h('div', {}, h('label', { 'for': 'o-' + v.id }, 'O que mudar?'), ta, h('button.bt', { type: 'button', clique: function () { var t = ta.value.trim(); poe(v.id, 'obs', t, function () { delete E.obs[v.id]; salva(); avisa('Recado enviado.'); }); } }, 'Enviar recado')) : null,
         resp(v.id, 'obs') ? h('ul.quemv', {}, h('li', {}, h('b', {}, 'Recado: '), '“' + resp(v.id, 'obs') + '”')) : null);
@@ -116,11 +124,11 @@
   /* aba Aprovar (29/12): um video por vez, com os dois botoes sempre na tela. Video que ja foi postado nao pede mais resposta. */
   function praVotar() { return L.filter(function (v) { return aprovar(v) && !algum(v); }).sort(function (a, b) { return a.dia < b.dia ? -1 : a.dia > b.dia ? 1 : a.n - b.n; }); }
   function semVoto(v) { return !resp(v.id, 'voto'); }
-  function mostraVez(id, volta) { escolhi = !!volta; [].forEach.call(document.querySelectorAll('video'), function (o) { o.pause(); }); vez = id; $('tela').dataset.aba = ''; pinta(); scrollTo(0, 0); }
+  function mostraVez(id, volta) { escolhi = !!volta; para(); vez = id; $('tela').dataset.aba = ''; pinta(); scrollTo(0, 0); }
   function proximo(id) { var l = praVotar(), i = l.map(function (v) { return v.id; }).indexOf(id), r = l.slice(i + 1).concat(l.slice(0, i + 1)).filter(function (v) { return v.id !== id && semVoto(v); })[0]; passou.push(id); mostraVez(r ? r.id : null); }
-  function aprovaVez(v) { [].forEach.call(document.querySelectorAll('video'), function (o) { o.pause(); }); poe(v.id, 'voto', 'ok', function () { avisa('Aprovado!'); proximo(v.id); }); }
+  function aprovaVez(v) { para(); poe(v.id, 'voto', 'ok', function () { avisa('Aprovado!'); proximo(v.id); }); }
   function pedeMudanca(v) {
-    [].forEach.call(document.querySelectorAll('video'), function (o) { o.pause(); });
+    para();
     var ta = h('textarea', { id: 'mudar', maxlength: 500, placeholder: 'Escreva aqui o que mudar' }); ta.value = E.obs[v.id] != null ? E.obs[v.id] : resp(v.id, 'obs'); ta.addEventListener('input', function () { E.obs[v.id] = ta.value; salva(); });
     abre('O que mudar?', h('div', {}, h('label', { 'for': 'mudar' }, v.titulo), ta, h('button.bt.p', { type: 'button', clique: function () { var x = ta.value.trim(); delete E.obs[v.id]; fecha(); poe(v.id, 'voto', 'aj'); if (x !== resp(v.id, 'obs')) poe(v.id, 'obs', x); avisa('Pedido enviado.'); proximo(v.id); } }, 'Enviar pedido')), true); ta.focus();
   }
@@ -155,7 +163,7 @@
   function pinta() {
     if (!L.length) return;
     var H = hoje(), T = $('tela'), doDia = L.filter(function (v) { return v.dia === H; }), votar = praVotar(), falta = votar.filter(semVoto); document.body.classList.toggle('votando', aba === 'aprovar');
-    var tocando = [].some.call(document.querySelectorAll('video'), function (x) { return !x.paused && !x.ended; }), escreve = document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName);
+    var tocando = [].some.call(document.querySelectorAll('video'), function (x) { return !x.paused && !x.ended; }) || doDrive(), escreve = document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName);
     var bs = document.querySelectorAll('.abas button'); [['hoje', 'casa', 'Hoje', doDia.filter(function (v) { return v.pronto && !postado(v); }).length], ['todos', 'cal', 'Todos', 0], ['aprovar', 'voto', 'Aprovar', falta.length], ['pessoas', 'gente', 'Pessoas', 0]].forEach(function (a, i) { bs[i].replaceChildren(ico(a[1]), a[2]); if (a[3]) bs[i].appendChild(h('em', { 'aria-label': a[3] + ' faltando' }, String(a[3]))); if (aba === a[0]) bs[i].setAttribute('aria-current', 'page'); else bs[i].removeAttribute('aria-current'); });
     $('eu').hidden = !instala;
     var feitos = doDia.filter(postado).length, tudo = L.filter(postado).length, A = $('avisos'); A.replaceChildren();
@@ -183,11 +191,11 @@
     T.dataset.vez = aba === 'aprovar' ? [vez, resp(vez, 'voto'), resp(vez, 'obs'), falta.length > 0].join('|') : ''; var y0 = scrollY; T.replaceChildren.apply(T, nos); scrollTo(0, y0);
   }
   var adiado = false; document.addEventListener('pause', function () { setTimeout(function () { if (adiado) pinta(); }, 300); }, true); document.addEventListener('focusout', function () { setTimeout(function () { if (adiado) pinta(); }, 300); });
-  document.addEventListener('play', function (e) { [].forEach.call(document.querySelectorAll('video'), function (o) { if (o !== e.target) o.pause(); }); }, true);
-  document.querySelector('.abas').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; [].forEach.call(document.querySelectorAll('main video'), function (x) { x.pause(); }); aba = b.dataset.aba; $('tela').dataset.aba = ''; pinta(); scrollTo(0, 0); });
+  document.addEventListener('play', function (e) { if (doDrive()) para(); [].forEach.call(document.querySelectorAll('video'), function (o) { if (o !== e.target) o.pause(); }); }, true);
+  document.querySelector('.abas').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; para(); aba = b.dataset.aba; $('tela').dataset.aba = ''; pinta(); scrollTo(0, 0); });
   $('eu').addEventListener('click', function () { if (instala) { instala.prompt(); instala = null; pinta(); } });
   addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); instala = e; pinta(); });
-  function confereVersao() { fetch('./', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) { var m = /app\.js\?v=(\w+)/.exec(t), livre = !F.open && ![].some.call(document.querySelectorAll('video'), function (x) { return x.currentTime > 0; }) && !(document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName)); if (m && m[1] !== V && livre) location.reload(); }).catch(function () {}); }
+  function confereVersao() { fetch('./', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) { var m = /app\.js\?v=(\w+)/.exec(t), livre = !F.open && !doDrive() && ![].some.call(document.querySelectorAll('video'), function (x) { return x.currentTime > 0; }) && !(document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName)); if (m && m[1] !== V && livre) location.reload(); }).catch(function () {}); }
   addEventListener('online', manda); document.addEventListener('visibilitychange', function () { if (!document.hidden) { manda(); pinta(); confereVersao(); } }); setInterval(function () { if (!document.hidden) manda(); }, 25000);
 
   fetch('videos.json?v=' + V, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (l) { L = l; pinta(); manda(); return fetch('turma.json?v=' + V, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (t) { if (t && t.p) { TU = t; $('tela').dataset.aba = ''; pinta(); } }).catch(function () {}); }).catch(function () { $('tela').replaceChildren(h('div.vazio', {}, h('p', {}, 'Não deu pra abrir a lista de vídeos.'), h('button.bt', { type: 'button', clique: function () { location.reload(); } }, 'Tentar de novo'))); });
